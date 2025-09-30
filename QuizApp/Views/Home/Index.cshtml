@@ -1,0 +1,26 @@
+﻿@model List<QuizApp.Models.Question>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Welcome, for answering press on question number!</h2>
+
+@if (Model != null && Model.Count > 0)
+{
+    <h3>Summary Table</h3>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Question</th>
+            <th>Your Answer</th>
+            <th>Correct?</th>
+        </tr>
+        @foreach (var q in Model)
+        {
+            <tr>
+                <td>@q.Text</td>
+                <td>@(q.UserAnswered.HasValue ? q.Answers[q.UserAnswered.Value] : "Not answered")</td>
+                <td>@(q.IsAnswered ? (q.IsCorrect ? "✔" : "✘") : "-")</td>
+            </tr>
+        }
+    </table>
+}

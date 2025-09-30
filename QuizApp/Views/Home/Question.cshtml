@@ -1,0 +1,26 @@
+﻿@model QuizApp.Models.Question
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Question @Model.Number</h2>
+<p>@Model.Text</p>
+
+<form method="post" asp-action="Question">
+    <input type="hidden" name="number" value="@Model.Number" />
+    @for (int i = 0; i < Model.Answers.Length; i++)
+    {
+        <div>
+            <label>
+                <input type="radio" name="selectedAnswer" value="@i" @(Model.UserAnswered == i ? "checked" : "") />
+                @Model.Answers[i]
+            </label>
+        </div>
+    }
+    <button type="submit">Submit</button>
+</form>
+
+@if (Model.IsAnswered)
+{
+    <p>Your last answer was @(Model.IsCorrect ? "correct" : "incorrect (Correct: " + Model.Answers[Model.CorrectAnswer] + ")")</p>
+}
